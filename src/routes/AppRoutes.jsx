@@ -15,6 +15,7 @@ import RoleRoute from "./RoleRoute";
 import AdminDashboard from "../pages/admin/Dashboard";
 
 import PimpinanDashboard from "../pages/pimpinan/Dashboard";
+import SuratMasukPimpinan from "../pages/pimpinan/SuratMasukPimpinan";  
 
 import PenggunaDashboard from "../pages/pengguna/Dashboard";
 
@@ -170,7 +171,7 @@ function AppRoutes() {
 
           {/* =========================
               PIMPINAN
-          ========================= */}
+            ========================= */} 
 
           <Route
             element={
@@ -178,23 +179,28 @@ function AppRoutes() {
                 allowedRoles={["pimpinan"]}
               />
             }
-          >
-
+            >  
             <Route
               path="/pimpinan"
               element={<DashboardLayout />}
             >
 
+            {/*  DASHBOARD PIMPINAN   */}
               <Route
                 path="dashboard"
                 element={<PimpinanDashboard />}
               />
 
-            </Route>
+            {/* SURAT MASUK PIMPINAN */}
+          <Route
+                path="surat"
+              element={<SuratMasukPimpinan />}
+             />
+
 
           </Route>
 
-
+         </Route>
           {/* =========================
               PENGGUNA
           ========================= */}
